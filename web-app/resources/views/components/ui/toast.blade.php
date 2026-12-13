@@ -4,10 +4,10 @@
 @if ($toast)
     @php
         $tone = [
-            'success' => ['bg-positive', 'trend-up'],
+            'success' => ['bg-positive', 'check'],
             'info' => ['bg-brand-600', 'info'],
             'error' => ['bg-negative', 'alert'],
-        ][$toast['type'] ?? 'success'] ?? ['bg-positive', 'trend-up'];
+        ][$toast['type'] ?? 'success'] ?? ['bg-positive', 'check'];
     @endphp
     <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 4500)" x-show="show" x-cloak
          x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-3 opacity-0"

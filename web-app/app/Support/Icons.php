@@ -40,6 +40,7 @@ final class Icons
         'arrow-right' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
         'trend-up' => '<path d="m3.5 16.5 6-6 4 4 7-7M15 7.5h5.5V13"/>',
         'upload' => '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>',
+        'check' => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
         'plus' => '<path d="M12 5v14M5 12h14"/>',
         'pencil' => '<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 8 2 2"/>',
         'trash' => '<path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4L18 7M9 7V4.5h6V7"/>',

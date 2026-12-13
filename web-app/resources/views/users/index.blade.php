@@ -46,7 +46,7 @@
                                 <td class="px-6 py-3 text-ink">{{ $menu }}</td>
                                 @foreach ([$admin, $manager] as $allowed)
                                     <td class="px-3 py-3 text-center">
-                                        @if ($allowed)<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-positive-soft text-positive-strong dark:bg-positive/15 dark:text-positive" title="Boleh"><x-icon name="trend-up" class="h-3.5 w-3.5" stroke="2.4" /></span>
+                                        @if ($allowed)<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-positive-soft text-positive-strong dark:bg-positive/15 dark:text-positive" title="Boleh"><x-icon name="check" class="h-3.5 w-3.5" stroke="2.6" /></span>
                                         @else<span class="text-muted/60" title="Tidak ada akses">—</span>@endif
                                     </td>
                                 @endforeach

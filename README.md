@@ -29,7 +29,7 @@ Akun awal (ganti password sebelum dipakai di luar komputer lokal):
 
 Data Ulasan (impor CSV/Excel) → Preprocessing → Pelabelan → Pelatihan & Evaluasi → Analisis Aspek → Visualisasi → Prediksi → Laporan.
 
-Yang tersisa: Pengaturan (Kamus, Pengguna) dan Dashboard yang masih memakai data contoh.
+Pengaturan: Kamus (normalisasi dan stopword) dan Pengguna (akun dan role). Yang tersisa: Dashboard, yang masih memakai data contoh.
 
 ## Perintah umum
 
@@ -62,3 +62,11 @@ cd ml-service
   "Perlu dipantau". Tanggal ulasan adalah perkiraan dari teks relatif Google Maps.
 - Admin dan Manajemen sama-sama dapat memakai Prediksi dan Laporan; riwayat prediksi tiap pengguna hanya terlihat oleh
   pemiliknya (Admin melihat semua).
+
+## Kamus dan Pengguna
+
+- **Kamus** (menu Pengaturan): ubah aturan normalisasi dan stopword dari antarmuka, tambah satu per satu atau banyak sekaligus, unduh CSV.
+  Kata negasi (tidak, bukan, belum, kurang, tanpa, jangan, tak) tidak bisa dijadikan stopword. Setelah kamus diubah, halaman Preprocessing
+  mengingatkan agar memproses ulang, lalu ulangi pelabelan dan pelatihan model bila perlu.
+- **Pengguna**: Admin membuat, mengubah, dan menghapus akun serta menentukan role. Pengaman: akun sendiri tidak bisa dihapus atau
+  diubah rolenya, dan minimal harus ada satu Admin. Registrasi publik ditutup.
