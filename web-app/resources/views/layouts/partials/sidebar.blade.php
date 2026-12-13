@@ -38,9 +38,10 @@
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
        class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-line/70 bg-surface transition-transform duration-300 lg:translate-x-0">
 
-    <div class="flex h-20 shrink-0 items-center justify-between px-6">
-        <a href="{{ route('dashboard') }}">
-            <x-application-logo with-text />
+    <div class="flex shrink-0 items-center justify-between px-6 py-5">
+        {{-- Logo RSUD berlatar putih; pada mode gelap dibungkus kartu putih agar tulisan gelapnya tetap terbaca --}}
+        <a href="{{ route('dashboard') }}" class="block rounded-xl dark:bg-white dark:p-2" title="RSUD dr. Loekmono Hadi Kudus">
+            <img src="{{ asset('images/logo-rsud.png') }}" alt="RSUD dr. Loekmono Hadi" class="h-[84px] w-auto" width="164" height="84">
         </a>
         <button type="button" class="rounded-lg p-1.5 text-muted hover:bg-surface-2 lg:hidden" @click="sidebarOpen = false">
             <x-icon name="x" />
