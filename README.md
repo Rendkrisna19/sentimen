@@ -1,0 +1,64 @@
+# Sistem Analisis Sentimen Ulasan Google Maps RSUD dr. Loekmono Hadi Kudus
+
+Tiga bagian dalam satu folder:
+
+| Folder | Isi | Port |
+|---|---|---|
+| `web-app/` | Aplikasi Laravel 12 (tampilan, data, laporan) | 8000 |
+| `ml-service/` | Layanan Python FastAPI (preprocessing, leksikon InSet, TF-IDF, Naive Bayes, SVM) | 8001 |
+| MySQL (Laragon) | Database `sentimen_rsud` | 3306 |
+
+## Menjalankan
+
+1. Nyalakan MySQL dari Laragon.
+2. Klik dua kali **`start-all.bat`**. Skrip ini membuka dua jendela (layanan ML dan aplikasi web) lalu membuka browser.
+   Atau jalankan terpisah: `ml-service\run.bat` dan `web-app\serve.bat`.
+3. Masuk di http://127.0.0.1:8000
+
+Pakai `web-app\serve.bat`, bukan `php artisan serve`: PHP CLI bawaan tidak memuat OPcache sehingga tiap halaman
+~1 detik, dengan `serve.bat` menjadi ~0,1 detik.
+
+Akun awal (ganti password sebelum dipakai di luar komputer lokal):
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@gmail.com | password123 |
+| Manajemen | manajemen@gmail.com | password123 |
+
+## Alur pengerjaan (urutan menu)
+
+Data Ulasan (impor CSV/Excel) → Preprocessing → Pelabelan → Pelatihan & Evaluasi → Analisis Aspek → Visualisasi → Prediksi → Laporan.
+
+Yang tersisa: Pengaturan (Kamus, Pengguna) dan Dashboard yang masih memakai data contoh.
+
+## Perintah umum
+
+```
+cd web-app
+php artisan migrate --seed      # buat tabel + role + akun + kamus awal
+php artisan test                # jalankan seluruh test
+npm run build                   # build aset (setelah mengubah CSS/JS)
+
+cd ml-service
+.venv\Scripts\python -m pip install -r requirements.txt   # bila membuat ulang virtualenv
+```
+
+## Catatan data dan model
+
+- `ml-service/data/stem_cache.json` menyimpan hasil stemming Sastrawi agar tidak dihitung ulang (tanpa cache,
+  stemming seluruh dataset ±5 menit; dengan cache <1 detik). Biarkan file ini ikut tersimpan.
+- `ml-service/data/inset/` berisi leksikon InSet dan `overrides.tsv` (penyesuaian domain rumah sakit, dapat diedit).
+- `ml-service/models/` berisi file model hasil pelatihan (`*.joblib`).
+- Kamus normalisasi dan stopword ada di database (tabel `normalization_dict`, `stopwords`); kata negasi
+  (tidak, belum, kurang, tanpa, bukan) sengaja tidak dijadikan stopword.
+
+## Prediksi dan Laporan
+
+- **Prediksi** memakai model yang diberi status *aktif* di menu Pelatihan & Evaluasi. Layanan ML harus menyala.
+  File massal: CSV/Excel dengan kolom `ulasan` (atau `text`), file satu kolom tanpa judul, atau CSV hasil scraper; maksimal 5.000 ulasan.
+  Contoh file: `web-app/public/templates/contoh-prediksi.csv`.
+- **Laporan** (PDF dan Excel) dapat difilter periode. Rekomendasi muncul bila persentase ulasan negatif suatu aspek mencapai
+  batasnya (diatur per aspek di menu Analisis Aspek, minimal 10 ulasan berlabel); aspek yang mendekati batas ditandai
+  "Perlu dipantau". Tanggal ulasan adalah perkiraan dari teks relatif Google Maps.
+- Admin dan Manajemen sama-sama dapat memakai Prediksi dan Laporan; riwayat prediksi tiap pengguna hanya terlihat oleh
+  pemiliknya (Admin melihat semua).

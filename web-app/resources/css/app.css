@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Token permukaan: mode terang */
+    :root {
+        --canvas: 244 246 251;
+        --surface: 255 255 255;
+        --surface-2: 248 250 253;
+        --ink: 22 32 52;
+        --muted: 107 116 138;
+        --line: 228 232 241;
+        color-scheme: light;
+    }
+
+    /* Token permukaan: mode gelap */
+    .dark {
+        --canvas: 10 16 28;
+        --surface: 22 32 52;
+        --surface-2: 30 42 68;
+        --ink: 232 237 247;
+        --muted: 148 160 184;
+        --line: 44 58 88;
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-canvas text-ink;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-xl bg-surface shadow-card transition-shadow duration-200;
+    }
+
+    .card-title {
+        @apply text-[15px] font-semibold text-ink;
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-sm font-semibold text-ink;
+    }
+
+    .field-select {
+        @apply w-full rounded-lg border-0 bg-surface py-2.5 pl-3 pr-9 text-sm text-ink shadow-card ring-1 ring-line/70 focus:ring-2 focus:ring-brand-500;
+    }
+
+    .nav-item {
+        @apply flex items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium text-ink/80 transition hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-surface-2 dark:hover:text-white;
+    }
+
+    .nav-item-active {
+        @apply bg-brand-600 text-white shadow-brand hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    }
+
+    .badge-positive { @apply bg-positive-soft text-positive-strong dark:bg-positive/15 dark:text-positive; }
+    .badge-negative { @apply bg-negative-soft text-negative-strong dark:bg-negative/15 dark:text-negative; }
+    .badge-neutral  { @apply bg-neutral-soft text-neutral-strong dark:bg-neutral/15 dark:text-neutral; }
+}
+
+/* Scrollbar tipis supaya sidebar dan tabel tetap rapi */
+.thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 9999px; }
+
+@layer components {
+    /* Tombol ikon kecil untuk aksi per baris tabel */
+    .icon-btn {
+        @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500;
+    }
+    .icon-btn-danger {
+        @apply hover:bg-negative-soft hover:text-negative-strong dark:hover:bg-negative/15 dark:hover:text-negative;
+    }
+}
+
+@layer components {
+    /* Penanda kata kunci aspek pada teks ulasan */
+    .kw-mark {
+        @apply rounded bg-neutral/30 px-0.5 text-inherit;
+    }
+}
