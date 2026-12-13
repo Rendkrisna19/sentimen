@@ -41,7 +41,7 @@
     <div class="flex shrink-0 items-center justify-between px-6 py-5">
         {{-- Logo RSUD berlatar putih; pada mode gelap dibungkus kartu putih agar tulisan gelapnya tetap terbaca --}}
         <a href="{{ route('dashboard') }}" class="block rounded-xl dark:bg-white dark:p-2" title="RSUD dr. Loekmono Hadi Kudus">
-            <img src="{{ asset('images/logo-rsud.png') }}" alt="RSUD dr. Loekmono Hadi" class="h-[84px] w-auto" width="164" height="84">
+            <img src="{{ asset('images/logo-rsud.png') }}" alt="RSUD dr. Loekmono Hadi" class="h-24 w-auto" width="188" height="96">
         </a>
         <button type="button" class="rounded-lg p-1.5 text-muted hover:bg-surface-2 lg:hidden" @click="sidebarOpen = false">
             <x-icon name="x" />
