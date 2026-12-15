@@ -1,6 +1,7 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import uiSelect from './components/ui-select';
 
 // Toggle mode terang/gelap. Pilihan disimpan di localStorage dan
 // diumumkan lewat event "theme-changed" supaya grafik ikut menyesuaikan warna.
@@ -13,6 +14,9 @@ Alpine.data('themeToggle', () => ({
         window.dispatchEvent(new CustomEvent('theme-changed', { detail: { dark: this.dark } }));
     },
 }));
+
+// Dropdown kustom dipakai di hampir semua halaman, jadi didaftarkan global.
+Alpine.data('uiSelect', uiSelect);
 
 window.Alpine = Alpine;
 

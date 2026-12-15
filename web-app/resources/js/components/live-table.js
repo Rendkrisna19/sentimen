@@ -74,7 +74,10 @@ export default function liveTable({ form = '[data-live-form]', target = '#review
         event.preventDefault();
 
         // Reset: kosongkan isi form supaya tampilan filter ikut bersih.
-        if (link.closest('[data-live-form]')) formEl.querySelectorAll('input[type=search],input[type=date],select').forEach((el) => (el.value = ''));
+        if (link.closest('[data-live-form]')) {
+            formEl.querySelectorAll('input[type=search],input[type=date]').forEach((el) => (el.value = ''));
+            formEl.querySelectorAll('[data-select]').forEach((el) => el.dispatchEvent(new CustomEvent('select-reset')));
+        }
         formEl.querySelectorAll('input[type=checkbox]').forEach((el) => (el.checked = false));
 
         load(link.href);

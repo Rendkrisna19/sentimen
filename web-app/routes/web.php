@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AspectController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DictionaryController;
 use App\Http\Controllers\LabelingController;
 use App\Http\Controllers\PredictionController;
@@ -23,7 +24,7 @@ Route::redirect('/', '/dashboard');
 
 // Semua pengguna yang sudah masuk
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
 // Admin dan Manajemen: hasil analisis (hanya dibaca)

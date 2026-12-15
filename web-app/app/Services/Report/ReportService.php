@@ -19,9 +19,6 @@ class ReportService
     /** Aspek yang persentase negatifnya sampai sekian poin di bawah batas dicatat sebagai "perlu dipantau". */
     public const WATCH_MARGIN = 10;
 
-    /** Bila rentang tanggal ulasan (bukan jumlah bulan yang terisi) mencapai sekian bulan, tren dikelompokkan per tahun. */
-    private const MAX_MONTHS = 24;
-
     public function __construct(private AspectService $aspects) {}
 
     /** Ulasan dalam periode (berdasarkan perkiraan tanggal ulasan). */
@@ -160,35 +157,16 @@ class ReportService
     }
 
     /**
-     * Tren sentimen per bulan (atau per tahun bila rentangnya panjang). Dikelompokkan di PHP agar
-     * tidak bergantung pada fungsi tanggal milik database tertentu.
+     * Tren sentimen per bulan (atau per tahun bila rentangnya panjang); pengelompokan ada di TrendBuilder.
      *
      * @return array{granularity: string, rows: list<array{key: string, label: string, positive: int, neutral: int, negative: int}>}
      */
     private function trend($labeled): array
     {
-        $rows = $labeled->whereNotNull('r.review_date')
-            ->selectRaw('r.review_date as day, l.sentiment, count(*) as c')->groupBy('r.review_date', 'l.sentiment')->get();
-
-        $months = $rows->map(fn ($r) => substr($r->day, 0, 7))->unique()->sort()->values();
-        $span = $months->isEmpty() ? 0 : Carbon::createFromFormat('Y-m-d', $months->first().'-01')->diffInMonths(Carbon::createFromFormat('Y-m-d', $months->last().'-01'));
-        $granularity = $span >= self::MAX_MONTHS ? 'year' : 'month';
-
-        $grouped = [];
-        foreach ($rows as $row) {
-            $key = $granularity === 'year' ? substr($row->day, 0, 4) : substr($row->day, 0, 7);
-            $grouped[$key] ??= ['positive' => 0, 'neutral' => 0, 'negative' => 0];
-            $grouped[$key][$row->sentiment] += (int) $row->c;
-        }
-        ksort($grouped);
-
-        return [
-            'granularity' => $granularity,
-            'rows' => collect($grouped)->map(fn ($counts, $key) => [
-                'key' => (string) $key,
-                'label' => $granularity === 'year' ? (string) $key : Carbon::createFromFormat('Y-m-d', $key.'-01')->translatedFormat('M Y'),
-            ] + $counts)->values()->all(),
-        ];
+        return TrendBuilder::fromRows(
+            $labeled->whereNotNull('r.review_date')
+                ->selectRaw('r.review_date as day, l.sentiment, count(*) as c')->groupBy('r.review_date', 'l.sentiment')->get()
+        );
     }
 
     /** Beberapa ulasan negatif terbaru sebagai contoh keluhan. */

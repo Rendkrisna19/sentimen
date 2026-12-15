@@ -29,7 +29,7 @@ Akun awal (ganti password sebelum dipakai di luar komputer lokal):
 
 Data Ulasan (impor CSV/Excel) → Preprocessing → Pelabelan → Pelatihan & Evaluasi → Analisis Aspek → Visualisasi → Prediksi → Laporan.
 
-Pengaturan: Kamus (normalisasi dan stopword) dan Pengguna (akun dan role). Yang tersisa: Dashboard, yang masih memakai data contoh.
+Pengaturan: Kamus (normalisasi dan stopword) dan Pengguna (akun dan role). Dashboard memakai data asli.
 
 ## Perintah umum
 
@@ -70,3 +70,12 @@ cd ml-service
   mengingatkan agar memproses ulang, lalu ulangi pelabelan dan pelatihan model bila perlu.
 - **Pengguna**: Admin membuat, mengubah, dan menghapus akun serta menentukan role. Pengaman: akun sendiri tidak bisa dihapus atau
   diubah rolenya, dan minimal harus ada satu Admin. Registrasi publik ditutup.
+
+## Dashboard dan komponen dropdown
+
+- **Dashboard** menampilkan angka dari database dengan filter Periode, Rating, Aspek Layanan, dan rentang tanggal (setiap perubahan
+  langsung diterapkan). "N bulan terakhir" dihitung dari tanggal ulasan terbaru di data, bukan dari hari ini, karena tanggal ulasan
+  hanyalah perkiraan.
+- **Dropdown** (`<x-ui.select>`) kini komponen buatan sendiri, bukan `<select>` bawaan browser: mendukung keyboard, mode gelap, dan
+  tetap kompatibel dengan form dan filter AJAX (nilai dikirim lewat input tersembunyi). Logikanya ada di
+  `web-app/resources/js/components/ui-select.js`.

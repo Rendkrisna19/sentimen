@@ -26,7 +26,7 @@ class ExampleTest extends TestCase
         $this->actingAs($user)->get('/dashboard')
             ->assertOk()
             ->assertSee('Dashboard Analisis Sentimen')
-            ->assertSee('Distribusi Sentimen');
+            ->assertSee('Belum ada data ulasan');   // tanpa data, dashboard menampilkan keadaan kosong
 
         $this->actingAs($user)->get('/style-guide')
             ->assertOk()

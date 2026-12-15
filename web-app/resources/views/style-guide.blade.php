@@ -118,7 +118,7 @@
                 </div>
                 <div>
                     <label class="field-label" for="sg-select">Pilihan</label>
-                    <select id="sg-select" class="field-select"><option>Naive Bayes</option><option>SVM</option></select>
+                    <x-ui.select id="sg-select" name="sg" selected="naive_bayes" :options="['naive_bayes' => 'Naive Bayes', 'svm' => 'Support Vector Machine']" />
                 </div>
                 <div class="flex items-end">
                     <span class="nav-item nav-item-active w-full">

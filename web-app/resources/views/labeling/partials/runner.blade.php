@@ -32,11 +32,10 @@
 
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <x-ui.field label="Cakupan" for="label-scope">
-            <select id="label-scope" x-model="scope" :disabled="running"
-                    class="block w-full rounded-xl border-0 bg-surface py-2.5 pl-3 pr-9 text-sm text-ink shadow-sm ring-1 ring-line focus:ring-2 focus:ring-brand-500 dark:bg-surface-2">
-                <option value="pending">Hanya ulasan yang belum berlabel</option>
-                <option value="all">Timpa semua label otomatis (manual tetap aman)</option>
-            </select>
+            <div @change="scope = $event.target.value" :class="running && 'pointer-events-none opacity-60'">
+                <x-ui.select id="label-scope" name="scope" selected="pending"
+                    :options="['pending' => 'Hanya ulasan yang belum berlabel', 'all' => 'Timpa semua label otomatis (manual tetap aman)']" />
+            </div>
         </x-ui.field>
     </div>
 
