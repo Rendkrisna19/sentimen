@@ -1,0 +1,4 @@
+# Hanya untuk pengembangan: menjalankan tes (python -m pytest)
+-r requirements.txt
+httpx==0.29.0
+pytest==9.2.0

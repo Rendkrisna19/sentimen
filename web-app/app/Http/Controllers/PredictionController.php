@@ -119,7 +119,7 @@ class PredictionController extends Controller
 
         $name = Str::slug(pathinfo($batch->name, PATHINFO_FILENAME) ?: 'prediksi').'-hasil-prediksi.'.$format;
 
-        return Excel::download(new PredictionsExport($batch->id), $name, $format === 'csv' ? ExcelFormat::CSV : ExcelFormat::XLSX);
+        return Excel::download(new PredictionsExport($batch->id, csv: $format === 'csv'), $name, $format === 'csv' ? ExcelFormat::CSV : ExcelFormat::XLSX);
     }
 
     public function destroyBatch(Request $request, PredictionBatch $batch): RedirectResponse

@@ -110,7 +110,7 @@
                                             @if ($isAdmin)
                                                 <a href="{{ route('aspects.edit', $s->aspect) }}" class="icon-btn" title="Ubah" aria-label="Ubah aspek"><x-icon name="pencil" class="h-[18px] w-[18px]" /></a>
                                                 <button type="button" class="icon-btn icon-btn-danger" title="Hapus" aria-label="Hapus aspek"
-                                                        @click="$dispatch('confirm', { action: '{{ route('aspects.destroy', $s->aspect) }}', title: 'Hapus aspek {{ e(addslashes($s->aspect->name)) }}?', message: 'Aspek beserta hasil pengelompokannya dihapus. Data ulasan tidak terpengaruh.' })"><x-icon name="trash" class="h-[18px] w-[18px]" /></button>
+                                                        @click="$dispatch('confirm', { action: '{{ route('aspects.destroy', $s->aspect) }}', title: @js('Hapus aspek '.$s->aspect->name.'?'), message: 'Aspek beserta hasil pengelompokannya dihapus. Data ulasan tidak terpengaruh.' })"><x-icon name="trash" class="h-[18px] w-[18px]" /></button>
                                             @endif
                                         </div>
                                     </td>

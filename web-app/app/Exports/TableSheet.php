@@ -2,9 +2,11 @@
 
 namespace App\Exports;
 
+use App\Exports\Support\UsesSafeValueBinder;
 use App\Exports\Support\Xl;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithStrictNullComparison;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -16,8 +18,10 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
  * Sheet tabel dengan spanduk judul, judul kolom berwarna, baris belang, dan pengaturan cetak.
  * Baris 1 = spanduk, baris 2 = jarak, baris 3 = judul kolom, data mulai baris 4.
  */
-class TableSheet implements FromArray, WithColumnWidths, WithEvents, WithStrictNullComparison, WithTitle
+class TableSheet implements FromArray, WithColumnWidths, WithCustomValueBinder, WithEvents, WithStrictNullComparison, WithTitle
 {
+    use UsesSafeValueBinder;
+
     public const HEADER_ROW = 3;
 
     /**

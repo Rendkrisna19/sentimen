@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Exports\Support\UsesSafeValueBinder;
 use App\Exports\Support\Xl;
 use App\Models\Label;
 use App\Models\Review;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithCustomStartCell;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -19,8 +21,10 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Conditional;
 
 /** Seluruh ulasan pada periode, lengkap dengan label dan aspeknya. Baris 1 spanduk, baris 3 judul kolom, data mulai baris 4. */
-class ReviewsSheet implements FromQuery, WithColumnWidths, WithCustomStartCell, WithEvents, WithHeadings, WithMapping, WithStrictNullComparison, WithTitle
+class ReviewsSheet implements FromQuery, WithColumnWidths, WithCustomStartCell, WithCustomValueBinder, WithEvents, WithHeadings, WithMapping, WithStrictNullComparison, WithTitle
 {
+    use UsesSafeValueBinder;
+
     private int $number = 0;
 
     public function __construct(private Builder $reviews, private string $periodLabel = '') {}

@@ -2,23 +2,29 @@
 
 namespace App\Exports;
 
+use App\Exports\Support\CsvSafe;
+use App\Exports\Support\UsesSafeValueBinder;
 use App\Models\Label;
 use App\Models\Prediction;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithCustomCsvSettings;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 /** Hasil prediksi satu batch sebagai CSV atau Excel. */
-class PredictionsExport implements FromQuery, WithColumnWidths, WithCustomCsvSettings, WithHeadings, WithMapping, WithStyles
+class PredictionsExport implements FromQuery, WithColumnWidths, WithCustomCsvSettings, WithCustomValueBinder, WithHeadings, WithMapping, WithStyles
 {
+    use UsesSafeValueBinder;
+
     private int $number = 0;
 
-    public function __construct(private int $batchId) {}
+    /** @param  bool  $csv  true bila diunduh sebagai CSV: sel berawalan = + - @ diberi apostrof (injeksi formula) */
+    public function __construct(private int $batchId, private bool $csv = false) {}
 
     public function query(): Builder
     {
@@ -38,7 +44,7 @@ class PredictionsExport implements FromQuery, WithColumnWidths, WithCustomCsvSet
 
         return [
             ++$this->number,
-            $row->text,
+            $this->csv ? CsvSafe::cell($row->text) : $row->text,
             $row->sentiment ? Label::SENTIMENTS[$row->sentiment] : 'Tidak dapat diprediksi',
             $percent($row->confidence),
             $percent($p['positive'] ?? null),

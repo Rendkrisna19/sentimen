@@ -2,11 +2,13 @@
 
 namespace App\Exports;
 
+use App\Exports\Support\UsesSafeValueBinder;
 use App\Exports\Support\Xl;
 use App\Models\Label;
 use Illuminate\Support\Carbon;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithStrictNullComparison;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -19,8 +21,10 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
  * Sheet "Ringkasan": lembar muka laporan (spanduk, identitas, kartu KPI, sorotan, komposisi sentimen).
  * Isi sel disusun di sini, gaya diterapkan setelah sheet terbentuk lewat daftar operasi ($ops).
  */
-class SummarySheet implements FromArray, WithColumnWidths, WithEvents, WithStrictNullComparison, WithTitle
+class SummarySheet implements FromArray, WithColumnWidths, WithCustomValueBinder, WithEvents, WithStrictNullComparison, WithTitle
 {
+    use UsesSafeValueBinder;
+
     private const LAST = 'I';          // kolom B..I dipakai; A hanya margin
 
     private const CHARS = 118;         // perkiraan karakter per baris pada lebar gabungan B:I

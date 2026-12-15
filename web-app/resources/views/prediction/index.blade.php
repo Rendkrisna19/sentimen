@@ -177,7 +177,7 @@
                                             <x-ui.button variant="soft" size="sm" :href="route('prediction.download', [$b, 'csv'])">CSV</x-ui.button>
                                             <x-ui.button variant="soft" size="sm" :href="route('prediction.download', [$b, 'xlsx'])">Excel</x-ui.button>
                                             <button type="button" class="icon-btn icon-btn-danger" title="Hapus" aria-label="Hapus hasil"
-                                                    @click="$dispatch('confirm', { action: '{{ route('prediction.batch.destroy', $b) }}', title: 'Hapus hasil prediksi?', message: '{{ e(addslashes(Str::limit($b->name, 60))) }} beserta seluruh barisnya dihapus.' })"><x-icon name="trash" class="h-[18px] w-[18px]" /></button>
+                                                    @click="$dispatch('confirm', { action: '{{ route('prediction.batch.destroy', $b) }}', title: 'Hapus hasil prediksi?', message: @js(Str::limit($b->name, 60).' beserta seluruh barisnya dihapus.') })"><x-icon name="trash" class="h-[18px] w-[18px]" /></button>
                                         </div>
                                     </td>
                                 </tr>

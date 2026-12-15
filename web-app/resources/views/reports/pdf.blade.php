@@ -17,7 +17,7 @@
     $chartHeight = 105;
     $overNames = array_column($report['recommendations'], 'aspect');
     $watchNames = array_column($report['watch'], 'aspect');
-    $logo = SvgChart::dataUri(SvgChart::logo(60, true));
+    $logo = 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('images/logo-rsud.png')));
     $donut = SvgChart::dataUri(SvgChart::donut(
         array_map(fn ($k) => ['value' => $sentiment[$k], 'color' => $color[$k]], array_keys($sentiment)),
         180, $int($labeled), 'ulasan berlabel',
@@ -90,8 +90,8 @@
 <body>
     <div class="hdr">
         <table><tr>
-            <td style="width:34px"><img src="{{ $logo }}" width="30" height="30" alt=""></td>
-            <td class="brand">SentiCare<small>RSUD dr. Loekmono Hadi Kudus</small></td>
+            <td style="width:78px"><img src="{{ $logo }}" width="70" height="36" alt="RSUD dr. Loekmono Hadi"></td>
+            <td class="brand">RSUD dr. Loekmono Hadi Kudus<small>Sistem Analisis Sentimen SentiCare</small></td>
             <td class="right muted" style="font-size:8px">Laporan Analisis Sentimen<br>{{ $report['period']['label'] }}</td>
         </tr></table>
     </div>

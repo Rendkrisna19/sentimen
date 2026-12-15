@@ -2,7 +2,9 @@
     <x-slot name="title">Masuk</x-slot>
 
     <div class="text-center">
-        <x-application-logo with-text class="justify-center" />
+        <span class="inline-block rounded-xl dark:bg-white dark:p-2">
+            <img src="{{ asset('images/logo-rsud.png') }}" alt="RSUD dr. Loekmono Hadi Kudus" class="mx-auto h-24 w-auto" width="188" height="96">
+        </span>
         <h1 class="mt-6 text-[32px] font-bold leading-tight text-ink">Selamat Datang</h1>
         <p class="mt-2 text-sm text-muted">Silakan masuk ke akun Anda</p>
     </div>
